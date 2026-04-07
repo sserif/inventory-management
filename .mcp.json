@@ -5,7 +5,11 @@
       "command": "npx",
       "args": [
         "-y",
-        "@playwright/mcp@0.0.37"
+        "@playwright/mcp@0.0.37",
+        "--browser",
+        "chrome",
+        "--executable-path",
+        "/Users/selcuk/Library/Caches/ms-playwright/chromium-1217/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"
       ],
       "env": {}
     },
