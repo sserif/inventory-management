@@ -6,6 +6,7 @@ export default {
     orders: '注文',
     finance: '財務',
     demandForecast: '需要予測',
+    restocking: '補充',
     companyName: '触媒コンポーネンツ',
     subtitle: '在庫管理システム'
   },
@@ -112,6 +113,8 @@ export default {
     onTimeDelivery: '定時配達',
     itemsCount: '{count}件',
     quantity: '数量',
+    submittedOrders: '送信済み補充注文',
+    leadTime: 'リードタイム',
     table: {
       orderNumber: '注文番号',
       orderId: '注文ID',
@@ -188,6 +191,31 @@ export default {
     }
   },
 
+  // Restocking
+  restocking: {
+    title: '補充推奨',
+    description: '需要予測に基づく予算別の補充推奨',
+    budgetLabel: '補充予算',
+    itemsToRestock: '補充品目数',
+    totalCost: '合計コスト',
+    budgetRemaining: '残り予算',
+    placeOrder: '補充注文を送信',
+    orderPlaced: '補充注文が正常に送信されました！',
+    orderNumber: '注文番号',
+    noRecommendations: '現在の予算での補充推奨はありません',
+    table: {
+      sku: 'SKU',
+      itemName: '品目名',
+      demandGap: '需要ギャップ',
+      restockQty: '補充数量',
+      unitCost: '単価',
+      totalCost: '合計コスト',
+      category: 'カテゴリ',
+      leadTime: 'リードタイム'
+    },
+    days: '日'
+  },
+
   // Filters
   filters: {
     timePeriod: '期間',
@@ -206,7 +234,8 @@ export default {
     backordered: 'バックオーダー',
     inStock: '在庫あり',
     lowStock: '在庫僅少',
-    adequate: '適量'
+    adequate: '適量',
+    submitted: '送信済み'
   },
 
   // Trends

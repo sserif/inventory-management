@@ -8,6 +8,40 @@
     <div v-if="loading" class="loading">{{ t('common.loading') }}</div>
     <div v-else-if="error" class="error">{{ error }}</div>
     <div v-else>
+      <div v-if="restockingOrders.length > 0" class="submitted-orders-section">
+        <div class="card submitted-orders-card">
+          <div class="card-header">
+            <h3 class="card-title">{{ t('orders.submittedOrders') }}</h3>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>{{ t('orders.table.orderNumber') }}</th>
+                  <th>{{ t('orders.table.items') }}</th>
+                  <th>{{ t('orders.table.status') }}</th>
+                  <th>{{ t('orders.table.orderDate') }}</th>
+                  <th>{{ t('orders.table.expectedDelivery') }}</th>
+                  <th>{{ t('orders.leadTime') }}</th>
+                  <th>{{ t('orders.table.totalValue') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="order in restockingOrders" :key="'rst-' + order.id">
+                  <td><strong>{{ order.order_number }}</strong></td>
+                  <td>{{ order.items.length }} items</td>
+                  <td><span class="badge submitted">{{ t('status.submitted') }}</span></td>
+                  <td>{{ formatDate(order.submitted_date) }}</td>
+                  <td>{{ formatDate(order.expected_delivery) }}</td>
+                  <td>{{ order.lead_time_days }} {{ t('restocking.days') }}</td>
+                  <td><strong>{{ currencySymbol }}{{ order.total_cost.toLocaleString() }}</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
       <div class="stats-grid">
         <div class="stat-card success">
           <div class="stat-label">{{ t('status.delivered') }}</div>
@@ -95,6 +129,7 @@ export default {
     const loading = ref(true)
     const error = ref(null)
     const orders = ref([])
+    const restockingOrders = ref([])
 
     // Use shared filters
     const {
@@ -124,6 +159,14 @@ export default {
       }
     }
 
+    const loadRestockingOrders = async () => {
+      try {
+        restockingOrders.value = await api.getRestockingOrders()
+      } catch (err) {
+        console.error('Failed to load restocking orders:', err)
+      }
+    }
+
     // Watch for filter changes and reload data
     watch([selectedPeriod, selectedLocation, selectedCategory, selectedStatus], () => {
       loadOrders()
@@ -138,7 +181,8 @@ export default {
         'Delivered': 'success',
         'Shipped': 'info',
         'Processing': 'warning',
-        'Backordered': 'danger'
+        'Backordered': 'danger',
+        'Submitted': 'submitted'
       }
       return statusMap[status] || 'info'
     }
@@ -153,13 +197,18 @@ export default {
       })
     }
 
-    onMounted(loadOrders)
+    onMounted(() => {
+      loadOrders()
+      loadRestockingOrders()
+    })
 
     return {
       t,
       loading,
       error,
       orders,
+      restockingOrders,
+      loadRestockingOrders,
       getOrdersByStatus,
       getOrderStatusClass,
       formatDate,
@@ -275,5 +324,18 @@ export default {
 .item-meta {
   font-size: 0.813rem;
   color: #64748b;
+}
+
+.submitted-orders-section {
+  margin-bottom: 1.5rem;
+}
+
+.submitted-orders-card {
+  border-left: 4px solid #6366f1;
+}
+
+.badge.submitted {
+  background-color: #e0e7ff;
+  color: #3730a3;
 }
 </style>
